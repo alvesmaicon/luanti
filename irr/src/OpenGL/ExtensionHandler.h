@@ -144,13 +144,15 @@ public:
 
 	inline void irrGlDrawBuffer(GLenum mode)
 	{
-		// GLES only has DrawBuffers, so use that
-		GL.DrawBuffers(1, &mode);
+		// GLES only has DrawBuffers, so use that; ES 2 has none, and draws to COLOR_ATTACHMENT0
+		if (GL.DrawBuffers)
+			GL.DrawBuffers(1, &mode);
 	}
 
 	inline void irrGlDrawBuffers(GLsizei n, const GLenum *bufs)
 	{
-		GL.DrawBuffers(n, bufs);
+		if (GL.DrawBuffers)
+			GL.DrawBuffers(n, bufs);
 	}
 
 	inline void irrGlBlendFuncSeparate(GLenum sfactorRGB, GLenum dfactorRGB, GLenum sfactorAlpha, GLenum dfactorAlpha)

@@ -243,10 +243,13 @@ bool COpenGL3MaterialRenderer::linkProgram()
 			return false;
 		}
 
-		GLuint blockIndex = GL.GetUniformBlockIndex(Program, "JointMatrices");
-		if (GL_INVALID_INDEX != blockIndex) {
-			GL.UniformBlockBinding(Program, blockIndex, 0);
-			Skinning = true;
+		// uniform blocks are GL 3.1 / ES 3.0: an ES 2 driver may not have them at all
+		if (GL.GetUniformBlockIndex) {
+			GLuint blockIndex = GL.GetUniformBlockIndex(Program, "JointMatrices");
+			if (GL_INVALID_INDEX != blockIndex) {
+				GL.UniformBlockBinding(Program, blockIndex, 0);
+				Skinning = true;
+			}
 		}
 
 		GLint num = 0;
