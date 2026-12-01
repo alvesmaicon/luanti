@@ -461,9 +461,10 @@ CIrrDeviceSDL::CIrrDeviceSDL(const SIrrlichtCreationParameters &param) :
 
 #if defined(_IRR_COMPILE_WITH_JOYSTICK_EVENTS_)
 	const char *video_driver = SDL_GetCurrentVideoDriver();
-	GamepadMouse = video_driver && SDL_strcasecmp(video_driver, "kmsdrm") == 0; // SDL2 says KMSDRM
+	// SDL2 says KMSDRM; "mali" is an SDL with ARM's fbdev driver for the Mali-400
+	GamepadMouse = video_driver && (SDL_strcasecmp(video_driver, "kmsdrm") == 0 || SDL_strcasecmp(video_driver, "mali") == 0);
 	if (GamepadMouse && GUIEnvironment) {
-		os::Printer::log("No system cursor (KMSDRM): the gamepad drives a drawn one in menus", ELL_INFORMATION);
+		os::Printer::log("No system cursor: the gamepad drives a drawn one in menus", video_driver, ELL_INFORMATION);
 		GUIEnvironment->setSoftwareCursor(CursorControl);
 	}
 #endif

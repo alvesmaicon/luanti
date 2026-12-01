@@ -311,7 +311,7 @@ private:
 #endif // _IRR_USE_SDL3_
 	SDL_Gamepad *getRecentGamepad() const;
 
-	// KMSDRM has no system cursor: while the cursor is visible (menus, inventory)
+	// KMSDRM and fbdev (mali) have no system cursor: while the cursor is visible (menus, inventory)
 	// the gamepad drives it and the GUI draws it
 	bool GamepadMouse = false;
 	bool GamepadCursorShown = false;
