@@ -40,7 +40,7 @@ jobs:
             libfreetype-dev:armhf libjpeg-dev:armhf libjsoncpp-dev:armhf \
             libgles-dev:armhf libegl-dev:armhf libpng-dev:armhf \
             libogg-dev:armhf libvorbis-dev:armhf libopenal-dev:armhf \
-            libsdl2-dev:armhf libsqlite3-dev:armhf zlib1g-dev:armhf libzstd-dev:armhf
+            libsdl2-dev:armhf libsqlite3-dev:armhf zlib1g-dev:armhf libzstd-dev:armhf libzip-dev:armhf
 
       - uses: actions/checkout@v7
 
